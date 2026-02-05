@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brianna 💘</title>
+
+<style>
+:root{
+  --pink1:#ff3b7a;
+  --pink2:#ff7aa8;
+  --bg1:#ffdde8;
+  --bg2:#ffe9f1;
+}
+
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  min-height:100%;
+  overflow-y:auto;   /* ✅ SCROLLING ENABLED */
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  background: linear-gradient(135deg,var(--bg1),var(--bg2));
+}
+
+.app{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:20px 14px;
+}
+
+.card{
+  width:min(860px,96vw);
+  background:rgba(255,255,255,.9);
+  border-radius:26px;
+  box-shadow:0 20px 60px rgba(0,0,0,.15);
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+}
+
+h1{
+  margin:0;
+  font-size:clamp(26px,4vw,38px);
+  text-align:center;
+}
+
+.photo-grid{
+  margin:14px 0;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.photo-grid img{
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:contain;   /* ✅ NO CROPPING */
+  background:#fff;
+  border-radius:16px;
+  box-shadow:0 10px 26px rgba(0,0,0,.14);
+  border:1px solid rgba(255,255,255,.9);
+}
+
+.heart{
+  width:80px;
+  height:80px;
+  margin:10px auto 14px;
+  background:linear-gradient(135deg,var(--pink1),var(--pink2));
+  transform:rotate(45deg);
+  border-radius:14px;
+  position:relative;
+  animation:pulse 1.6s infinite;
+}
+.heart::before,.heart::after{
+  content:"";
+  position:absolute;
+  width:80px;
+  height:80px;
+  background:inherit;
+  border-radius:50%;
+}
+.heart::before{left:-40px}
+.heart::after{top:-40px}
+
+@keyframes pulse{
+  0%,100%{transform:rotate(45deg) scale(1)}
+  50%{transform:rotate(45deg) scale(1.08)}
+}
+
+.controls{
+  display:flex;
+  justify-content:center;
+  gap:16px;
+  position:relative;
+  height:60px;
+}
+
+button{
+  padding:12px 18px;
+  border:none;
+  border-radius:14px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.yes{
+  background:linear-gradient(135deg,var(--pink1),var(--pink2));
+  color:white;
+  font-weight:800;
+}
+
+.no-zone{
+  position:relative;
+  width:160px;
+  height:60px;
+}
+
+.no{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  background:#eee;
+  font-weight:700;
+}
+
+.page{display:none}
+.page.active{display:flex;flex-direction:column}
+
+.yay-text{
+  text-align:center;
+  font-size:clamp(16px,2.4vw,20px);
+  font-weight:700;
+  margin-top:14px;
+  line-height:1.4;
+}
+
+/* Confetti */
+canvas{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+<canvas id="confetti"></canvas>
+
+<div class="app">
+
+  <!-- PAGE 1 -->
+  <div class="card page active" id="page1">
+    <h1>Brianna, will you be my Valentine? 💖</h1>
+
+    <div class="photo-grid">
+      <img src="IMG_0879.JPG">
+      <img src="lp_image.jpg">
+      <img src="lp_image(1).jpg">
+      <img src="IMG_1026.JPG">
+    </div>
+
+    <div class="heart"></div>
+
+    <div class="controls">
+      <button class="yes" id="yesBtn">Yes 💘</button>
+      <div class="no-zone">
+        <button class="no" id="noBtn">No 🙃</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="card page" id="page2">
+    <h1>YAY!! 🎉💖</h1>
+
+    <div class="photo-grid">
+      <img src="IMG_0879.JPG">
+      <img src="lp_image.jpg">
+      <img src="lp_image(1).jpg">
+      <img src="IMG_1026.JPG">
+    </div>
+
+    <div class="yay-text">
+      I love you beautiful girl. Miss you so much.<br>
+      Thanks for being my valentine!
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* PAGE SWITCH */
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+const page1=document.getElementById("page1");
+const page2=document.getElementById("page2");
+
+yesBtn.onclick=()=>{
+  page1.classList.remove("active");
+  page2.classList.add("active");
+  startConfetti();
+  window.scrollTo({top:0,behavior:"smooth"});
+};
+
+/* LOCAL NO-BUTTON DODGE */
+const zone=document.querySelector(".no-zone");
+const radius=40;
+
+function dodge(){
+  const zw=zone.clientWidth;
+  const zh=zone.clientHeight;
+  const bw=noBtn.offsetWidth;
+  const bh=noBtn.offsetHeight;
+
+  let x=(zw-bw)/2 + (Math.random()*2-1)*radius;
+  let y=(zh-bh)/2 + (Math.random()*2-1)*radius;
+
+  x=Math.max(0,Math.min(x,zw-bw));
+  y=Math.max(0,Math.min(y,zh-bh));
+
+  noBtn.style.left=x+"px";
+  noBtn.style.top=y+"px";
+}
+
+noBtn.addEventListener("mouseenter",dodge);
+noBtn.addEventListener("mousemove",dodge);
+noBtn.addEventListener("click",e=>{e.preventDefault();dodge()});
+
+/* CONFETTI */
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+let pieces=[];
+
+function resize(){
+  canvas.width=innerWidth;
+  canvas.height=innerHeight;
+}
+resize();
+window.onresize=resize;
+
+function startConfetti(){
+  pieces=[];
+  for(let i=0;i<220;i++){
+    pieces.push({
+      x:Math.random()*innerWidth,
+      y:Math.random()*-innerHeight,
+      r:Math.random()*6+4,
+      s:Math.random()*3+2,
+      h:Math.random()*360
+    });
+  }
+  requestAnimationFrame(update);
+}
+
+function update(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  pieces.forEach(p=>{
+    p.y+=p.s;
+    ctx.fillStyle=`hsl(${p.h},90%,60%)`;
+    ctx.fillRect(p.x,p.y,p.r,p.r);
+  });
+  requestAnimationFrame(update);
+}
+</script>
+</body>
+</html>
